@@ -1,5 +1,8 @@
 using System.Diagnostics;
 
+using var instanceMutex = new Mutex(true, "CodexUsageTaskbar.Launcher", out var isNew);
+if (!isNew) return;
+
 var widgetPath = args.FirstOrDefault() ?? Path.Combine(AppContext.BaseDirectory, "CodexUsageTaskbar.exe");
 if (!File.Exists(widgetPath)) return;
 

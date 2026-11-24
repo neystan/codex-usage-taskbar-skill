@@ -1,7 +1,7 @@
 <Window x:Class="CodexUsageTaskbar.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True"
+        Title="Codex Usage Taskbar" SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True"
         Background="Transparent" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
         FontFamily="Segoe UI Variable Text, Microsoft YaHei UI"
         Loaded="Window_Loaded" SizeChanged="Window_SizeChanged" MouseEnter="Window_MouseEnter" MouseLeave="Window_MouseLeave">

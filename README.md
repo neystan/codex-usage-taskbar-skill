@@ -44,6 +44,20 @@ cd codex-taskbar-usage-widget\source
 dotnet build CodexUsageTaskbar.sln -c Release
 ```
 
+### 静默启动与自启动脚本
+
+`source/` 现包含适配 Microsoft Store 版 Codex 的程序路径查找、启动器单实例保护和静默启动。自动启动任务允许在电池供电时运行。
+
+若要使用配套脚本，请先将 .NET 9 SDK 安装到 `%LOCALAPPDATA%\CodexUsageTaskbar\sdk`，然后在 `source/` 目录的 PowerShell 中运行：
+
+```powershell
+.\setup.ps1                 # 构建、发布并启用当前用户自启动
+.\start.ps1                 # 手动启动
+.\disable-autostart.ps1     # 关闭自启动并停止组件
+```
+
+运行文件发布到 `%LOCALAPPDATA%\CodexUsageTaskbar\app`，使用相邻 `sdk` 目录中的运行环境。登录 Windows 后启动器在后台待命，Codex 运行时显示组件。详见 [`source/使用说明.md`](codex-taskbar-usage-widget/source/使用说明.md)。
+
 ## 方式三：直接把 GitHub 地址交给 Codex
 
 无需预先手动下载。把下面仓库地址和提示词直接发给 Codex：

@@ -87,6 +87,20 @@ public sealed class CodexAppServerClient : ICodeUsageClient
 
     private static string? FindCodexExecutable()
     {
+        // Running desktop processes follow Store updates without a hard-coded version.
+        foreach (var candidate in Process.GetProcessesByName("codex"))
+        {
+            using (candidate)
+            {
+                try
+                {
+                    var executable = candidate.MainModule?.FileName;
+                    if (executable is not null && File.Exists(executable)) return executable;
+                }
+                catch (System.ComponentModel.Win32Exception) { }
+                catch (InvalidOperationException) { }
+            }
+        }
         var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenAI", "Codex", "bin");
         return Directory.Exists(root)
             ? Directory.EnumerateDirectories(root).Select(path => Path.Combine(path, "codex.exe"))
