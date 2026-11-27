@@ -42,6 +42,7 @@ public sealed class CodexAppServerClient : ICodeUsageClient
         return new QuotaSnapshot(fiveHour, weekly, updatedAt, false);
     }
 
+    // 读取本机额度；无论成功、失败还是超时，都回收本次创建的子进程。
     public async Task<QuotaSnapshot> RefreshAsync(CancellationToken cancellationToken)
     {
         var executable = FindCodexExecutable() ?? throw new FileNotFoundException("未找到 Codex 可执行文件。");
@@ -56,6 +57,8 @@ public sealed class CodexAppServerClient : ICodeUsageClient
             },
         };
         process.Start();
+        try
+        {
         await using var input = process.StandardInput;
         using var output = process.StandardOutput;
 
@@ -83,6 +86,13 @@ public sealed class CodexAppServerClient : ICodeUsageClient
             }
         }
         throw new InvalidOperationException("Codex app-server ended before returning quota data.");
+        }
+        finally
+        {
+            try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
+            catch (InvalidOperationException) { }
+            catch (System.ComponentModel.Win32Exception) { }
+        }
     }
 
     private static string? FindCodexExecutable()

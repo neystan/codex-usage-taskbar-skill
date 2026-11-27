@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup>
+    <Compile Include="../src/CodexUsageTaskbar/Services/QuotaRefreshService.cs" Link="QuotaRefreshService.cs" />
     <Compile Include="../src/CodexUsageTaskbar/Services/CodexAppServerClient.cs" Link="CodexAppServerClient.cs" />
     <Compile Include="../src/CodexUsageTaskbar/Services/ICodexUsageClient.cs" Link="ICodexUsageClient.cs" />
     <Compile Include="../src/CodexUsageTaskbar/Models/QuotaSnapshot.cs" Link="QuotaSnapshot.cs" />
